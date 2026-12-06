@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS db_kasir_minimarket
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE db_kasir_minimarket;
+
+CREATE TABLE IF NOT EXISTS barang (
+    id_barang INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    kode_barang VARCHAR(50) NOT NULL UNIQUE,
+    nama_barang VARCHAR(150) NOT NULL,
+    harga INT UNSIGNED NOT NULL DEFAULT 0,
+    stok INT UNSIGNED NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS penjualan (
+    id_penjualan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    total INT UNSIGNED NOT NULL,
+    bayar INT UNSIGNED NOT NULL,
+    kembalian INT UNSIGNED NOT NULL,
+    tanggal_penjualan TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS detail_penjualan (
+    id_detail INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_penjualan INT UNSIGNED NOT NULL,
+    id_barang INT UNSIGNED NOT NULL,
+    jumlah INT UNSIGNED NOT NULL,
+    harga INT UNSIGNED NOT NULL,
+    subtotal INT UNSIGNED NOT NULL,
+    CONSTRAINT fk_detail_penjualan
+        FOREIGN KEY (id_penjualan) REFERENCES penjualan(id_penjualan)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_detail_barang
+        FOREIGN KEY (id_barang) REFERENCES barang(id_barang)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
