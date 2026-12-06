@@ -130,7 +130,7 @@ File eksternal yang di-*require* oleh halaman-halaman di atas:
 
 ### Laporan Bulanan
 
-![Laporan Bulanan](docs/laporan.png)
+![Laporan Bulanan](docs/Laporan.png)
 
 ---
 ---
