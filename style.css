@@ -1,0 +1,104 @@
+/* Latar belakang halaman utama lebih lembut & modern */
+body {
+    background-color: #f3f6f4;
+    color: #111827;
+}
+
+/* Header modern dengan gradasi emerald & aksen emas tipis */
+.topbar,
+header {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    border-bottom: 3px solid #d97706;
+    box-shadow: 0 6px 20px rgba(6, 78, 59, 0.14);
+}
+
+/* Kartu / panel form & tabel lebih modern */
+.card,
+.panel,
+.box {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover,
+.panel:hover {
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+/* Input modern dengan transisi halus */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select {
+    border-radius: 10px !important;
+    border: 1px solid #d1d5db !important;
+    background-color: #f9fafb !important;
+    padding: 10px 12px !important;
+    transition: all 0.2s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus {
+    background-color: #ffffff !important;
+    border-color: #059669 !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14) !important;
+    outline: none !important;
+}
+
+/* Tombol utama lebih tegas dan modern */
+button,
+.btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+/* Tabel modern dengan header halus & hover baris */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+thead th {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px 14px !important;
+    text-align: left;
+}
+
+tbody td {
+    padding: 13px 14px !important;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: #f0fdf4 !important;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
